@@ -118,7 +118,6 @@ export default defineConfig([
   {
     name: "imports/internal-modules",
     files: sourceFiles,
-    ignores: [generatedLevelFile],
     rules: {
       "import-x/no-default-export": "warn",
       "import-x/extensions": ["error", "never", { json: "always" }],
@@ -127,7 +126,6 @@ export default defineConfig([
   {
     name: "async/promise",
     files: codeFiles,
-    ignores: [generatedLevelFile],
     extends: [promise.configs["flat/recommended"]],
   },
   {
