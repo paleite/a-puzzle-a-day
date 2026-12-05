@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 
-const Artifact = dynamic(() => import("@/components/artifact"), {
+const Artifact = dynamic(() => import("@/components/artifact").then((module) => module.Artifact), {
   ssr: false,
 });
 

@@ -2,12 +2,6 @@
 import type { PointerEvent, PointerEventHandler } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { usePieceDrag } from "@/hooks/use-piece-drag";
-import {
-  resolvePieceDropLocation,
-  type PieceLocation,
-} from "@/lib/puzzle-placement";
-
 import { TodaysHintDialog } from "@/components/todays-hint-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -19,6 +13,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { usePieceDrag } from "@/hooks/use-piece-drag";
+import {
+  type PieceLocation,
+  resolvePieceDropLocation,
+} from "@/lib/puzzle-placement";
 import { cn } from "@/lib/utils";
 
 const cellSize = 42;
@@ -1049,15 +1048,15 @@ function Artifact() {
               .map((piece) => (
                 <PuzzlePiece
                   key={piece.pieceId}
+                  elementRef={(element) =>
+                    registerPieceElement(piece.pieceId, element)
+                  }
                   isDragging={draggingPieceId === piece.pieceId}
                   isInvalid={derivedPuzzleState.invalidPieceIds.has(
                     piece.pieceId,
                   )}
                   isSelected={piece.pieceId === selectedPieceId}
                   piece={piece}
-                  elementRef={(element) =>
-                    registerPieceElement(piece.pieceId, element)
-                  }
                   onPointerDown={(event) =>
                     handlePiecePointerDown(event, piece.pieceId)
                   }
@@ -1138,4 +1137,4 @@ function Artifact() {
   );
 }
 
-export default Artifact;
+export { Artifact };
