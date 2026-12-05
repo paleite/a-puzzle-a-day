@@ -15,11 +15,11 @@ import {
   filterSolutionsByHint,
   getHintAlternatives,
   getPuzzleSolutions,
-  puzzlePieceIds,
   type HintStep,
   type HintStrategy,
   type PuzzleDate,
   type PuzzlePieceId,
+  puzzlePieceIds,
 } from "@/lib/puzzle-hints";
 import { cn } from "@/lib/utils";
 
@@ -374,10 +374,10 @@ export function TodaysHintDialog({
                   aria-label="Previous hint alternative"
                   className="rounded-full"
                   disabled={alternatives.length < 2}
-                  onClick={() => cycleAlternative(-1)}
                   size="sm"
                   type="button"
                   variant="outline"
+                  onClick={() => cycleAlternative(-1)}
                 >
                   Previous
                 </Button>
@@ -388,10 +388,10 @@ export function TodaysHintDialog({
                   aria-label="Next hint alternative"
                   className="rounded-full"
                   disabled={alternatives.length < 2}
-                  onClick={() => cycleAlternative(1)}
                   size="sm"
                   type="button"
                   variant="outline"
+                  onClick={() => cycleAlternative(1)}
                 >
                   Next
                 </Button>
