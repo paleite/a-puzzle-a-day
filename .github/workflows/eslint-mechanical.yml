@@ -1,0 +1,23 @@
+name: ESLint mechanical migration
+on:
+  push:
+    branches: [chore/eslint-policy-alignment]
+permissions:
+  contents: read
+jobs:
+  migration:
+    runs-on: ubuntu-latest
+    env:
+      HUSKY: 0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - name: Produce reviewed autofix patch
+        run: |
+          pnpm exec eslint . --fix
+          git diff -- src eslint.config.mjs scripts
+      - run: pnpm run typecheck

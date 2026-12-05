@@ -1138,4 +1138,4 @@ function Artifact() {
   );
 }
 
-export default Artifact;
+export { Artifact };
