@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-function Label({ className, ...props }: React.ComponentProps<"label">) {
+function Label({ className, htmlFor, children, ...props }: React.ComponentProps<"label">) {
   return (
     <label
       className={cn(
@@ -12,8 +12,11 @@ function Label({ className, ...props }: React.ComponentProps<"label">) {
         className,
       )}
       data-slot="label"
+      htmlFor={htmlFor}
       {...props}
-    />
+    >
+      {children}
+    </label>
   );
 }
 

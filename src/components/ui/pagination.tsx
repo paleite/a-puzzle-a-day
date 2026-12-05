@@ -46,6 +46,7 @@ function PaginationLink({
   className,
   isActive,
   size = "icon",
+  children,
   ...props
 }: Readonly<PaginationLinkProps>) {
   return (
@@ -58,7 +59,9 @@ function PaginationLink({
           data-active={isActive}
           data-slot="pagination-link"
           {...props}
-        />
+        >
+          {children}
+        </a>
       }
       size={size}
       variant={isActive ? "outline" : "ghost"}

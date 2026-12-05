@@ -16,6 +16,54 @@ import {
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+const CalendarLocaleContext = React.createContext<Partial<Locale> | undefined>(undefined);
+
+const calendarComponents: NonNullable<React.ComponentProps<typeof DayPicker>["components"]> = {
+  Root: function CalendarRoot({ className, rootRef, ...props }) {
+    return (
+      <div
+        ref={rootRef}
+        className={cn(className)}
+        data-slot="calendar"
+        {...props}
+      />
+    );
+  },
+  Chevron: function CalendarChevron({ className, orientation, ...props }) {
+    if (orientation === "left") {
+      return (
+        <ChevronLeftIcon className={cn("size-4", className)} {...props} />
+      );
+    }
+
+    if (orientation === "right") {
+      return (
+        <ChevronRightIcon
+          className={cn("size-4", className)}
+          {...props}
+        />
+      );
+    }
+
+    return (
+      <ChevronDownIcon className={cn("size-4", className)} {...props} />
+    );
+  },
+  DayButton: function LocalizedDayButton(props) {
+    const locale = React.useContext(CalendarLocaleContext);
+    return <CalendarDayButton {...props} {...(locale === undefined ? {} : { locale })} />;
+  },
+  WeekNumber: function CalendarWeekNumber({ children, ...props }) {
+    return (
+      <td {...props}>
+        <div className="flex size-(--cell-size) items-center justify-center text-center">
+          {children}
+        </div>
+      </td>
+    );
+  },
+};
+
 function Calendar({
   className,
   classNames,
@@ -32,6 +80,7 @@ function Calendar({
   const defaultClassNames = getDefaultClassNames();
 
   return (
+    <CalendarLocaleContext.Provider value={locale}>
     <DayPicker
       captionLayout={captionLayout}
       className={cn(
@@ -130,54 +179,7 @@ function Calendar({
         hidden: cn("invisible", defaultClassNames.hidden),
         ...classNames,
       }}
-      components={{
-        Root: ({ className, rootRef, ...props }) => {
-          return (
-            <div
-              ref={rootRef}
-              className={cn(className)}
-              data-slot="calendar"
-              {...props}
-            />
-          );
-        },
-        Chevron: ({ className, orientation, ...props }) => {
-          if (orientation === "left") {
-            return (
-              <ChevronLeftIcon className={cn("size-4", className)} {...props} />
-            );
-          }
-
-          if (orientation === "right") {
-            return (
-              <ChevronRightIcon
-                className={cn("size-4", className)}
-                {...props}
-              />
-            );
-          }
-
-          return (
-            <ChevronDownIcon className={cn("size-4", className)} {...props} />
-          );
-        },
-        DayButton: ({ ...props }) => (
-          <CalendarDayButton
-            {...props}
-            {...(locale === undefined ? {} : { locale })}
-          />
-        ),
-        WeekNumber: ({ children, ...props }) => {
-          return (
-            <td {...props}>
-              <div className="flex size-(--cell-size) items-center justify-center text-center">
-                {children}
-              </div>
-            </td>
-          );
-        },
-        ...components,
-      }}
+      components={{ ...calendarComponents, ...components }}
       formatters={{
         formatMonthDropdown: (date) =>
           date.toLocaleString(locale?.code, { month: "short" }),
@@ -187,6 +189,7 @@ function Calendar({
       showOutsideDays={showOutsideDays}
       {...props}
     />
+    </CalendarLocaleContext.Provider>
   );
 }
 

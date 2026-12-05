@@ -61,12 +61,12 @@ function Carousel({
   const [canScrollPrev, setCanScrollPrev] = React.useState(false);
   const [canScrollNext, setCanScrollNext] = React.useState(false);
 
-  const onSelect = React.useCallback((api: CarouselApi) => {
-    if (!api) {
+  const onSelect = React.useCallback((selectedApi: CarouselApi) => {
+    if (!selectedApi) {
       return;
     }
-    setCanScrollPrev(api.canScrollPrev());
-    setCanScrollNext(api.canScrollNext());
+    setCanScrollPrev(selectedApi.canScrollPrev());
+    setCanScrollNext(selectedApi.canScrollNext());
   }, []);
 
   const scrollPrev = React.useCallback(() => {
